@@ -611,6 +611,16 @@
         resultEl.textContent = "হিসাব করতে সমস্যা হয়েছে।";
       }
     });
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+</body>
+</html>
   </script>
 </body>
 </html>
