@@ -600,26 +600,23 @@
       }
     });
 
-    calcBtn.addEventListener("click", () => {
-      try {
-        const cash = Number(document.getElementById("cashInput").value) || 0;
-        const gold = Number(document.getElementById("goldInput").value) || 0;
-        const biz = Number(document.getElementById("bizInput").value) || 0;
-        const zakat = (cash + gold + biz) * 0.025;
-        resultEl.textContent = `মোট প্রদেয় যাকাত: ${zakat.toLocaleString("bn-BD")} টাকা`;
-      } catch (err) {
-        resultEl.textContent = "হিসাব করতে সমস্যা হয়েছে।";
-      }
-    });
+   calcBtn.addEventListener("click", () => {
+  try {
+    const cash = Number(document.getElementById("cashInput").value) || 0;
+    const gold = Number(document.getElementById("goldInput").value) || 0;
+    const biz = Number(document.getElementById("bizInput").value) || 0;
+    const zakat = (cash + gold + biz) * 0.025;
+    resultEl.textContent = `মোট প্রদেয় যাকাত: ${zakat.toLocaleString("bn-BD")} টাকা`;
+  } catch (err) {
+    resultEl.textContent = "হিসাব করতে সমস্যা হয়েছে।";
+  }
 });
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js');
   });
+}
 </script>
-</body>
-</html>
-  </script>
 </body>
 </html>
